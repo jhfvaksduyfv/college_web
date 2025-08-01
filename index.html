@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSC College</title>
+    <link rel="icon" href="download.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(to bottom right, #f5f5dc, #f0e6d2);
+            color: #222;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        nav img {
+            width: 70px;
+            height: auto;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+        nav ul li {
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        nav ul li:hover,
+        nav ul .active {
+            background-color: #8b0000;
+            color: white;
+        }
+        .section {
+            display: none;
+            padding: 30px;
+        }
+        .section.active {
+            display: block;
+        }
+        .intro {
+            text-align: center;
+            padding: 40px;
+        }
+        .intro h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        .intro p {
+            font-size: 1rem;
+            line-height: 1.7;
+            text-align: justify;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        table, th, td {
+            border: 1px solid #aaa;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <img src="download.png" alt="CSC Logo">
+        <ul>
+            <li class="nav-item active" onclick="showSection('home')">Home</li>
+            <li class="nav-item" onclick="showSection('about')">About</li>
+            <li class="nav-item" onclick="showSection('admission')">Admission</li>
+            <li class="nav-item" onclick="showSection('courses')">Courses</li>
+            <li class="nav-item" onclick="showSection('faculty')">Faculty</li>
+            <li class="nav-item" onclick="showSection('gallery')">Gallery</li>
+            <li class="nav-item" onclick="showSection('result')">Result</li>
+            <li class="nav-item" onclick="showSection('contact')">Contact</li>
+        </ul>
+    </nav>
+
+    <div id="home" class="section active">
+        <div class="intro">
+            <h1>Welcome to CSC College</h1>
+            <p>CSC College is a beacon of academic excellence and innovation...</p>
+        </div>
+    </div>
+
+    <div id="about" class="section">
+        <h2>About Us</h2>
+        <p>We are committed to providing world-class education and facilities to our students...</p>
+    </div>
+
+    <div id="admission" class="section">
+        <h2>Admission Process</h2>
+        <p>Fill the form, submit documents, and await selection confirmation...</p>
+    </div>
+
+    <div id="courses" class="section">
+        <h2>Our Courses</h2>
+        <ul>
+            <li>Bachelor of Computer Applications (BCA)</li>
+            <li>Master of Computer Applications (MCA)</li>
+            <li>Bachelor of Science (IT)</li>
+            <li>Bachelor of Commerce (B.Com)</li>
+            <li>Vocational & Skill Courses</li>
+        </ul>
+    </div>
+
+    <div id="faculty" class="section">
+        <h2>Our Faculty</h2>
+        <p>Highly qualified and experienced professionals guiding you in every step...</p>
+    </div>
+
+    <div id="gallery" class="section">
+        <h2>Gallery</h2>
+        <p>Images coming soon...</p>
+    </div>
+
+    <div id="result" class="section">
+        <h2>Check Result</h2>
+        <form id="resultForm" onsubmit="showResult(event)">
+            <label for="name">Student Name:</label><br>
+            <input type="text" id="name" required><br><br>
+            <label for="roll">Roll Number:</label><br>
+            <input type="text" id="roll" required><br><br>
+            <button type="submit">Submit</button>
+        </form>
+        <div id="resultOutput" style="margin-top: 20px; display:none; background:#fff8e1; padding:20px; border-radius:10px;">
+            <h3>Result Details</h3>
+            <p><strong>Name:</strong> <span id="outputName"></span></p>
+            <p><strong>Roll Number:</strong> <span id="outputRoll"></span></p>
+            <table>
+                <tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>
+                <tr><td>Mathematics</td><td>85</td><td>A</td></tr>
+                <tr><td>Computer Science</td><td>90</td><td>A+</td></tr>
+                <tr><td>English</td><td>78</td><td>B+</td></tr>
+                <tr><td>Environmental Science</td><td>82</td><td>A</td></tr>
+            </table>
+            <p><strong>Status:</strong> Pass</p>
+            <p><strong>CGPA:</strong> 8.9</p>
+        </div>
+    </div>
+
+    <div id="contact" class="section">
+        <h2>Contact Us</h2>
+        <p>Email: info@csccollege.edu | Phone: +91 12345 67890</p>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        function showResult(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const roll = document.getElementById('roll').value;
+            document.getElementById('outputName').innerText = name;
+            document.getElementById('outputRoll').innerText = roll;
+            document.getElementById('resultOutput').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
